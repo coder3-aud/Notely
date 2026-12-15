@@ -1,0 +1,705 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f6f7f2" />
+    <meta
+      name="description"
+      content="Notely makes learning to read music feel like play."
+    />
+    <title>Notely — your music practice, made fun</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Notely home">
+        <span class="brand-mark" aria-hidden="true">♪</span>
+        <span>notely</span>
+      </a>
+      <nav class="public-nav" id="public-nav" aria-label="Main navigation">
+        <a href="#features">Features</a>
+        <a href="#how-it-works">How it works</a>
+        <a href="#for-you">For you</a>
+      </nav>
+      <div class="topbar-right">
+        <button class="public-profile-button" id="public-profile-button" type="button">Create profile</button>
+        <button class="developer-mode-button" id="developer-mode-button" type="button" hidden>Developer</button>
+        <button class="avatar" id="avatar" type="button" aria-label="Open account settings" hidden>N</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="landing-screen" id="landing-screen" aria-labelledby="landing-title" hidden>
+        <div class="landing-hero">
+          <div class="landing-hero-copy">
+            <p class="landing-kicker"><span>●</span> MUSIC LEARNING, MADE HUMAN</p>
+            <h1 id="landing-title">Read music with confidence.<br /><em>One note at a time.</em></h1>
+            <p class="landing-lede">Notely turns sight-reading, intervals, chords, and key signatures into focused daily practice that grows with you.</p>
+            <div class="landing-actions">
+              <button class="landing-primary-button" id="landing-create-button" type="button">Create your profile <span aria-hidden="true">→</span></button>
+              <a class="landing-secondary-button" href="#features">Explore features</a>
+            </div>
+            <div class="landing-proof">
+              <span><strong>40</strong> guided topics</span>
+              <span><strong>4</strong> learning paths</span>
+              <span><strong>10</strong> minute practice</span>
+            </div>
+          </div>
+          <div class="landing-hero-art" aria-label="A preview of Notely's music practice">
+            <div class="hero-window">
+              <div class="hero-window-bar"><span></span><span></span><span></span><small>YOUR DAILY PRACTICE</small></div>
+              <div class="hero-preview">
+                <div class="hero-preview-heading">
+                  <span>INTERVALS · TOPIC 4</span>
+                  <strong>Perfect fifth</strong>
+                </div>
+                <div class="hero-staff" aria-hidden="true">
+                  <span class="hero-clef">𝄞</span>
+                  <i></i><i></i><i></i><i></i><i></i>
+                  <span class="hero-note hero-note-one">●</span>
+                  <span class="hero-note hero-note-two">●</span>
+                </div>
+                <div class="hero-answer-row"><span>Major third</span><span class="is-active">Perfect fifth</span><span>Octave</span></div>
+                <div class="hero-progress"><span></span></div>
+              </div>
+            </div>
+            <div class="hero-floating-card hero-badge-card"><span>✦</span><div><small>NEW BADGE</small><strong>Perfect fifth · Bronze</strong></div></div>
+            <div class="hero-floating-card hero-streak-card"><strong>5</strong><div><small>DAY STREAK</small><span>Keep it going!</span></div></div>
+          </div>
+        </div>
+
+        <div class="landing-trust-strip">
+          <span>Built for every stage of the journey</span>
+          <div><span>BEGINNERS</span><span>SELF-LEARNERS</span><span>STUDENT MUSICIANS</span><span>RETURNING PLAYERS</span></div>
+        </div>
+
+        <section class="landing-section" id="features" aria-labelledby="features-title">
+          <div class="landing-section-heading">
+            <p class="landing-kicker">EVERYTHING YOU NEED TO GROW</p>
+            <h2 id="features-title">Practice that feels like progress.</h2>
+            <p>Clear learning paths, playful challenges, and a little reward for every milestone.</p>
+          </div>
+          <div class="landing-feature-grid">
+            <article class="landing-feature-card feature-reading">
+              <span class="landing-feature-icon" aria-hidden="true">𝄞</span>
+              <small>1 · SIGHT READING</small>
+              <h3>Read the staff with ease</h3>
+              <p>Build confidence with treble and bass clef, ledger lines, accidentals, rhythm, tempo, and articulation.</p>
+              <span class="landing-feature-link">10 progressive topics →</span>
+            </article>
+            <article class="landing-feature-card feature-intervals">
+              <span class="landing-feature-icon" aria-hidden="true">↗</span>
+              <small>2 · INTERVALS</small>
+              <h3>Hear the distance</h3>
+              <p>Recognize steps, skips, interval quality, direction, and melodic or harmonic pairs.</p>
+              <span class="landing-feature-link">10 progressive topics →</span>
+            </article>
+            <article class="landing-feature-card feature-chords">
+              <span class="landing-feature-icon" aria-hidden="true">♬</span>
+              <small>3 · CHORDS</small>
+              <h3>Name what you see</h3>
+              <p>Learn triads, inversions, seventh chords, symbols, progressions, and cadences.</p>
+              <span class="landing-feature-link">10 progressive topics →</span>
+            </article>
+            <article class="landing-feature-card feature-keys">
+              <span class="landing-feature-icon" aria-hidden="true">♯</span>
+              <small>4 · KEY SIGNATURES</small>
+              <h3>Find the key faster</h3>
+              <p>Master sharp and flat order, relative keys, and major or minor signatures in both clefs.</p>
+              <span class="landing-feature-link">10 progressive topics →</span>
+            </article>
+          </div>
+        </section>
+
+        <section class="landing-section landing-how" id="how-it-works" aria-labelledby="how-title">
+          <div class="landing-section-heading">
+            <p class="landing-kicker">A SIMPLE WAY TO KEEP GOING</p>
+            <h2 id="how-title">From first note to confident reader.</h2>
+          </div>
+          <div class="landing-step-grid">
+            <article><span>01</span><strong>Create your profile</strong><p>Tell us your name and take a short placement check.</p></article>
+            <article><span>02</span><strong>Choose a skill path</strong><p>Follow a roadmap or jump to a topic that fits your goals.</p></article>
+            <article><span>03</span><strong>Complete quick lessons</strong><p>Answer ten questions across treble and bass clef.</p></article>
+            <article><span>04</span><strong>Earn and personalize</strong><p>Collect badges, unlock topics, and decorate your practice room.</p></article>
+          </div>
+        </section>
+
+        <section class="landing-section landing-more" id="for-you" aria-labelledby="more-title">
+          <div class="landing-more-copy">
+            <p class="landing-kicker">MORE THAN A QUIZ</p>
+            <h2 id="more-title">A music space that feels like yours.</h2>
+            <p>Keep practice fresh with quick games, collectible music cards, streaks, and a customizable studio earned with every lesson.</p>
+            <button class="landing-primary-button" id="landing-create-footer-button" type="button">Start learning for free <span aria-hidden="true">→</span></button>
+          </div>
+          <div class="landing-more-list">
+            <div><span>♫</span><strong>Quick-play games</strong><p>Dash, scramble, and rhythm challenges for extra practice.</p></div>
+            <div><span>✦</span><strong>Collectible album</strong><p>Earn Bronze, Silver, and Gold cards as you master topics.</p></div>
+            <div><span>♬</span><strong>Your practice room</strong><p>Spend earned Notes on instruments, decor, pets, and lighting.</p></div>
+          </div>
+        </section>
+
+        <section class="landing-final-cta" aria-labelledby="final-cta-title">
+          <span aria-hidden="true">♪</span>
+          <p class="landing-kicker">YOUR NEXT NOTE STARTS HERE</p>
+          <h2 id="final-cta-title">Ready to make some music?</h2>
+          <p>Create your free Notely profile and find your first lesson in minutes.</p>
+          <button class="landing-primary-button" id="landing-create-final-button" type="button">Create your profile <span aria-hidden="true">→</span></button>
+        </section>
+      </section>
+
+      <section class="onboarding-screen" id="signup-screen" aria-labelledby="signup-title" hidden>
+        <div class="onboarding-card">
+          <span class="onboarding-icon" aria-hidden="true">♪</span>
+          <p class="eyebrow">CREATE YOUR FREE PROFILE</p>
+          <h1 id="signup-title">Start your music journey.</h1>
+          <p class="onboarding-copy">Add your name to save your place, track progress, and personalize your practice room.</p>
+          <form id="signup-form">
+            <label for="learner-name">Your name</label>
+            <input id="learner-name" name="name" type="text" maxlength="24" autocomplete="given-name" placeholder="How should we call you?" required />
+            <p class="local-account-note">Your name and progress are saved in browser cookies.</p>
+            <button class="primary-button onboarding-submit" type="submit">
+              <span>Continue to Notely</span>
+              <span class="button-arrow" aria-hidden="true">→</span>
+            </button>
+            <button class="onboarding-back-link" id="signup-back-to-home" type="button">← Back to home</button>
+          </form>
+        </div>
+      </section>
+
+      <section class="onboarding-screen" id="placement-screen" aria-labelledby="placement-title" hidden>
+        <div class="game-header placement-header">
+          <button class="back-button" id="signup-back-button" type="button"><span aria-hidden="true">←</span> Back</button>
+          <div class="game-title-wrap">
+            <p class="eyebrow">YOUR STARTING POINT</p>
+            <h1 id="placement-title">A little note check</h1>
+          </div>
+          <span></span>
+        </div>
+        <div class="game-card placement-card">
+          <div class="round-info">
+            <span id="placement-round-label">QUESTION 1 OF 5</span>
+            <span class="streak-label">No pressure</span>
+          </div>
+          <div class="round-progress" aria-hidden="true"><span id="placement-progress"></span></div>
+          <p class="question-prompt">Which note is on the staff?</p>
+          <div class="staff-wrap" id="placement-staff-wrap"></div>
+          <div class="answer-grid" id="placement-answer-grid" role="group" aria-label="Choose a note name">
+            <button class="answer-button" type="button" data-answer="C">C</button>
+            <button class="answer-button" type="button" data-answer="D">D</button>
+            <button class="answer-button" type="button" data-answer="E">E</button>
+            <button class="answer-button" type="button" data-answer="F">F</button>
+            <button class="answer-button" type="button" data-answer="G">G</button>
+            <button class="answer-button" type="button" data-answer="A">A</button>
+            <button class="answer-button" type="button" data-answer="B">B</button>
+          </div>
+          <div class="feedback" id="placement-feedback" aria-live="polite">
+            <span class="feedback-icon" aria-hidden="true">♪</span>
+            <span id="placement-feedback-text">Pick the note you think it is.</span>
+          </div>
+          <button class="next-button" id="placement-next-button" type="button" hidden>Next question <span aria-hidden="true">→</span></button>
+        </div>
+      </section>
+
+      <section class="dashboard" id="dashboard" aria-labelledby="welcome-title">
+        <div class="welcome-copy">
+          <p class="eyebrow" id="dashboard-eyebrow">YOUR LITTLE MUSIC CORNER</p>
+          <h1 id="welcome-title">Make some <span>noise.</span></h1>
+          <p class="welcome-description" id="dashboard-greeting">A few minutes a day can make a whole lot of music.</p>
+        </div>
+
+        <div class="practice-card">
+          <div class="practice-topline">
+            <span class="practice-label"><span class="status-dot"></span> YOUR NEXT SESSION</span>
+            <span class="practice-time">10 QUESTIONS</span>
+          </div>
+          <div class="practice-content">
+            <div class="note-mascot" aria-hidden="true">
+              <span class="mascot-sparkle sparkle-left">✦</span>
+              <svg class="note-mascot-svg" viewBox="0 0 190 155">
+                <ellipse class="mascot-shadow" cx="96" cy="142" rx="35" ry="7" />
+                <g class="mascot-bob">
+                  <path class="mascot-stem" d="M119 96V31" />
+                  <path class="mascot-flag" d="M119 30c24 3 39 15 34 29-3 9-12 15-22 16 11-10 10-19 1-24-5-3-9-4-13-4z" />
+                  <path class="mascot-arm" d="M62 98c-13 5-18 1-22-9" />
+                  <path class="mascot-arm mascot-arm-wave" d="M128 94c12-6 18-15 17-28-1-7-5-11-10-12" />
+                  <path class="mascot-leg" d="m81 119-7 15m30-17 8 15" />
+                  <path class="mascot-shoe" d="M70 135q7 5 15 0m22 0q8 5 15 0" />
+                  <ellipse class="mascot-note-head" cx="93" cy="101" rx="39" ry="25" transform="rotate(-18 93 101)" />
+                  <circle class="mascot-eye" cx="81" cy="96" r="3.3" />
+                  <circle class="mascot-eye" cx="103" cy="92" r="3.3" />
+                  <path class="mascot-smile" d="M83 106q10 9 20-2" />
+                  <circle class="mascot-cheek" cx="70" cy="104" r="4" />
+                  <circle class="mascot-cheek" cx="113" cy="99" r="4" />
+                </g>
+              </svg>
+              <span class="mascot-sparkle sparkle-right">✦</span>
+            </div>
+            <h2>Ready for a quick practice?</h2>
+            <p>One short challenge across treble and bass clef.</p>
+            <button class="primary-button" id="start-button" type="button">
+              <span>Start practice</span>
+              <span class="button-arrow" aria-hidden="true">→</span>
+            </button>
+          </div>
+          <div class="card-decoration decoration-one" aria-hidden="true">♪</div>
+          <div class="card-decoration decoration-two" aria-hidden="true">♫</div>
+        </div>
+
+        <div class="dashboard-stats" aria-label="Your practice stats">
+          <div class="stat-card">
+            <span class="stat-label">CHALLENGES</span>
+            <strong class="stat-value" id="stat-challenges">0</strong>
+            <span class="stat-note">completed</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">SIGHT STAGES</span>
+            <strong class="stat-value" id="stat-stages">1 / 10</strong>
+            <span class="stat-note">keep progressing</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">BEST SCORE</span>
+            <strong class="stat-value" id="stat-best">—</strong>
+            <span class="stat-note">across all stages</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">PERFECT RUN</span>
+            <strong class="stat-value" id="stat-perfect">Not yet</strong>
+            <span class="stat-note">for current stage</span>
+          </div>
+        </div>
+        <section class="studio-shortcuts" aria-label="Your creative studio">
+          <button class="studio-shortcut" id="open-studio-button" type="button">
+            <span class="studio-shortcut-icon room-shortcut-icon" aria-hidden="true">♫</span>
+            <span class="studio-shortcut-copy">
+              <small>YOUR SPACE</small>
+              <strong>My practice room</strong>
+              <span>Decorate your music corner</span>
+            </span>
+            <span class="studio-shortcut-arrow" aria-hidden="true">→</span>
+          </button>
+          <button class="studio-shortcut" id="open-shop-button" type="button">
+            <span class="studio-shortcut-icon shop-shortcut-icon" aria-hidden="true">✦</span>
+            <span class="studio-shortcut-copy">
+              <small>MAKE IT YOURS</small>
+              <strong>Studio shop</strong>
+              <span>Earn 10 Notes per lesson · +5 for perfect</span>
+            </span>
+            <span class="studio-shortcut-balance" id="dashboard-notes">0 Notes</span>
+          </button>
+        </section>
+        <section class="extra-games" aria-labelledby="extra-games-title">
+          <div class="extra-games-heading">
+            <div>
+              <p class="eyebrow">EXTRA PRACTICE</p>
+              <h2 id="extra-games-title">Pick a little game</h2>
+            </div>
+            <span>Just for fun</span>
+          </div>
+          <div class="mini-game-grid">
+            <button class="mini-game-tile" type="button" data-mini-game="note-dash">
+              <span class="mini-game-icon dash-icon" aria-hidden="true">⚡</span>
+              <span class="mini-game-tag">30 SECONDS</span>
+              <strong>Note Dash</strong>
+              <span class="mini-game-description">Name as many staff notes as you can before time runs out.</span>
+              <span class="mini-game-best" id="note-dash-best">Personal best: 0</span>
+            </button>
+            <button class="mini-game-tile" type="button" data-mini-game="staff-sequence">
+              <span class="mini-game-icon sequence-icon" aria-hidden="true">♫</span>
+              <span class="mini-game-tag">5 PHRASES</span>
+              <strong>Staff Scramble</strong>
+              <span class="mini-game-description">Read a three-note phrase and find its matching sequence.</span>
+              <span class="mini-game-best" id="staff-sequence-best">Personal best: —/5</span>
+            </button>
+            <button class="mini-game-tile" type="button" data-mini-game="typed-notes">
+              <span class="mini-game-icon typing-icon" aria-hidden="true">♫</span>
+              <span class="mini-game-tag">20 NOTES</span>
+              <strong>Note Highway</strong>
+              <span class="mini-game-description">Name notes as they scroll to the beat line.</span>
+              <span class="mini-game-best" id="typed-note-best">Personal best: —/20</span>
+            </button>
+          </div>
+        </section>
+        <button class="path-widget" id="open-path-button" type="button" aria-label="Choose a skill path">
+          <span class="path-widget-icon" aria-hidden="true">♬</span>
+          <span class="path-widget-copy">
+            <strong>Choose a skill path</strong>
+            <span id="path-widget-status">Four skill trees · choose your starting point</span>
+          </span>
+          <span class="path-widget-arrow" aria-hidden="true">→</span>
+        </button>
+        <button class="path-widget album-widget" id="open-album-button" type="button" aria-label="Open your music album">
+          <span class="path-widget-icon album-widget-icon" aria-hidden="true">✦</span>
+          <span class="path-widget-copy">
+            <strong>Your music album</strong>
+            <span id="album-dashboard-status">0 / 10 collected · Bronze to Gold</span>
+          </span>
+          <span class="path-widget-arrow" aria-hidden="true">→</span>
+        </button>
+      </section>
+
+      <section class="practice-menu-screen" id="practice-menu-screen" aria-labelledby="practice-menu-title" hidden>
+        <div class="path-screen-header practice-menu-header">
+          <button class="back-button" id="practice-menu-back-button" type="button"><span aria-hidden="true">←</span> Dashboard</button>
+          <div class="game-title-wrap">
+            <p class="eyebrow">YOUR NEXT PRACTICE</p>
+            <h1 id="practice-menu-title">Choose a skill path</h1>
+          </div>
+          <span></span>
+        </div>
+        <p class="path-screen-intro">Pick one of your four skills. Mastery and earned badges are shown on each card.</p>
+        <div class="practice-path-grid" id="practice-path-grid"></div>
+      </section>
+
+      <section class="studio-screen" id="studio-screen" aria-labelledby="studio-title" hidden>
+        <div class="game-header studio-screen-header">
+          <button class="back-button" id="studio-back-button" type="button"><span aria-hidden="true">←</span> Dashboard</button>
+          <div class="game-title-wrap">
+            <p class="eyebrow">YOUR LITTLE MUSIC CORNER</p>
+            <h1 id="studio-title">My practice room</h1>
+          </div>
+          <div class="studio-wallet">
+            <small>YOUR BALANCE</small>
+            <strong id="studio-notes">0 Notes</strong>
+          </div>
+        </div>
+        <p class="studio-intro">Make this room yours. New instruments, posters, lighting, pets, and cozy decor are waiting in the shop.</p>
+        <div class="studio-room light-daylight" id="studio-room" role="img" aria-label="Your starter music room"></div>
+        <div class="studio-equipment" id="studio-equipment" aria-label="Equipped room items"></div>
+        <button class="primary-button studio-shop-button" id="studio-shop-button" type="button">Visit the shop <span class="button-arrow" aria-hidden="true">→</span></button>
+      </section>
+
+      <section class="shop-screen" id="shop-screen" aria-labelledby="shop-title" hidden>
+        <div class="game-header shop-screen-header">
+          <button class="back-button" id="shop-back-button" type="button"><span aria-hidden="true">←</span> Back</button>
+          <div class="game-title-wrap">
+            <p class="eyebrow">A LITTLE TREAT FOR YOUR STUDIO</p>
+            <h1 id="shop-title">Studio shop</h1>
+          </div>
+          <div class="studio-wallet">
+            <small>YOUR BALANCE</small>
+            <strong id="shop-notes">0 Notes</strong>
+          </div>
+        </div>
+        <p class="shop-intro">Spend Notes from completed lessons to find a new look for your practice room.</p>
+        <div class="shop-filters" id="shop-filters" role="group" aria-label="Filter shop items">
+          <button class="shop-filter-button is-selected" type="button" data-shop-category="all" aria-pressed="true">All</button>
+          <button class="shop-filter-button" type="button" data-shop-category="instrument" aria-pressed="false">Instruments</button>
+          <button class="shop-filter-button" type="button" data-shop-category="poster" aria-pressed="false">Posters</button>
+          <button class="shop-filter-button" type="button" data-shop-category="lighting" aria-pressed="false">Lighting</button>
+          <button class="shop-filter-button" type="button" data-shop-category="pet" aria-pressed="false">Pets</button>
+          <button class="shop-filter-button" type="button" data-shop-category="decor" aria-pressed="false">Cozy decor</button>
+        </div>
+        <p class="shop-feedback" id="shop-feedback" aria-live="polite"></p>
+        <div class="shop-items" id="shop-items"></div>
+      </section>
+
+      <section class="album-screen" id="album-screen" aria-labelledby="album-title" hidden>
+        <div class="game-header album-screen-header">
+          <button class="back-button" id="album-back-button" type="button"><span aria-hidden="true">←</span> Dashboard</button>
+          <div class="game-title-wrap">
+            <p class="eyebrow">YOUR COLLECTIBLE MUSIC CARDS</p>
+            <h1 id="album-title">My music album</h1>
+          </div>
+          <span class="album-progress" id="album-progress-summary">0 of 10 cards collected</span>
+        </div>
+        <p class="album-intro">Complete each associated lesson to earn its Bronze badge. Three perfect runs level it up to Silver; five perfect runs earn Gold.</p>
+        <div class="album-card-grid" id="album-cards" role="list" aria-label="Collectible music cards"></div>
+      </section>
+
+      <section class="path-screen" id="path-screen" aria-labelledby="path-screen-title" hidden>
+        <div class="path-screen-header">
+          <button class="back-button" id="path-back-button" type="button"><span aria-hidden="true">←</span> Dashboard</button>
+          <div class="game-title-wrap">
+            <p class="eyebrow">PICK YOUR NEXT MUSICAL SKILL</p>
+            <h1 id="path-screen-title">Choose a skill tree</h1>
+          </div>
+          <span></span>
+        </div>
+        <p class="path-screen-intro">Choose one of four skill trees, pick a topic to begin, and build your way through the lessons.</p>
+        <div class="path-skill-grid" id="path-skill-grid"></div>
+      </section>
+
+      <section class="developer-screen" id="developer-screen" aria-labelledby="developer-title" hidden>
+        <div class="path-screen-header">
+          <button class="back-button" id="developer-back-button" type="button"><span aria-hidden="true">←</span> Dashboard</button>
+          <div class="game-title-wrap">
+            <p class="eyebrow">LOCAL PREVIEW TOOLS</p>
+            <h1 id="developer-title">Developer mode</h1>
+          </div>
+          <span class="developer-status" id="developer-status">OFF</span>
+        </div>
+        <div class="developer-panel">
+          <div>
+            <h2>Preview every lesson without completing it</h2>
+            <p>Developer mode unlocks all 40 topics and keeps lesson previews separate from your saved progress, badges, and Notes.</p>
+          </div>
+          <button class="primary-button" id="developer-toggle-button" type="button">Enable developer mode</button>
+        </div>
+        <div class="developer-lesson-browser" id="developer-lesson-browser" hidden>
+          <div class="developer-browser-heading">
+            <div>
+              <p class="eyebrow">LESSON EXPLORER</p>
+              <h2>Open any topic</h2>
+            </div>
+            <span>Preview runs do not save progress</span>
+          </div>
+          <div class="developer-skill-grid" id="developer-skill-grid"></div>
+        </div>
+      </section>
+
+      <section class="skill-tree-screen" id="skill-tree-screen" aria-labelledby="skill-tree-title" hidden>
+        <div class="path-screen-header skill-tree-header">
+          <button class="back-button" id="skill-tree-back-button" type="button"><span aria-hidden="true">←</span> Skill paths</button>
+          <div class="game-title-wrap">
+            <p class="eyebrow" id="skill-tree-eyebrow">YOUR SKILL TREE</p>
+            <h1 id="skill-tree-title">Sight Reading</h1>
+          </div>
+          <span class="skill-tree-summary" id="skill-tree-summary">10 topics</span>
+        </div>
+        <p class="path-screen-intro" id="skill-tree-intro"></p>
+        <div class="skill-tree-shell">
+          <div class="skill-tree" id="skill-tree">
+            <svg class="skill-tree-art" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true">
+              <ellipse class="tree-canopy tree-canopy-back" cx="500" cy="440" rx="420" ry="390" />
+              <ellipse class="tree-canopy tree-canopy-front" cx="500" cy="510" rx="360" ry="315" />
+              <path class="tree-trunk" d="M500 1000 C470 870 535 770 500 650 S535 470 495 330 S515 170 500 70" />
+              <g id="skill-tree-branches"></g>
+            </svg>
+            <div class="skill-tree-nodes" id="skill-tree-nodes" role="group" aria-label="Topics in this skill tree"></div>
+          </div>
+        </div>
+        <section class="skill-start-panel" aria-live="polite">
+          <div class="skill-start-copy">
+            <span class="eyebrow">YOUR SELECTED TOPIC</span>
+            <h2 id="skill-selected-title">Choose a branch</h2>
+            <p id="skill-selected-description">Select a topic on the tree to see what you will learn.</p>
+            <p class="skill-lesson-note" id="skill-lesson-note"></p>
+          </div>
+          <div class="skill-start-actions">
+            <button class="primary-button" id="choose-start-button" type="button" disabled>Choose a topic</button>
+            <button class="text-button" id="practice-selected-button" type="button" hidden>Practice this stage</button>
+          </div>
+          <p class="skill-selection-status" id="skill-selection-status"></p>
+        </section>
+      </section>
+
+      <section class="mini-game-screen" id="mini-game-screen" aria-labelledby="mini-game-title" hidden>
+        <div class="game-header">
+          <button class="back-button" id="mini-back-button" type="button"><span aria-hidden="true">←</span> Dashboard</button>
+          <div class="game-title-wrap">
+            <p class="eyebrow" id="mini-game-eyebrow">QUICK GAME</p>
+            <h1 id="mini-game-title">Note Dash</h1>
+          </div>
+          <div class="score-pill"><span aria-hidden="true">✦</span> <span id="mini-game-score">0</span></div>
+        </div>
+        <div class="game-card" id="mini-game-card">
+          <div class="round-info">
+            <span id="mini-game-round">30 SECOND ROUND</span>
+            <span class="game-cue"><span id="mini-game-clef">TREBLE CLEF</span><span class="mini-timer" id="mini-game-timer">30</span></span>
+          </div>
+          <div class="round-progress" aria-hidden="true"><span id="mini-game-progress"></span></div>
+          <p class="question-prompt" id="mini-game-prompt">Name the note before the clock runs out</p>
+          <div class="staff-wrap" id="mini-game-staff"></div>
+          <div class="answer-grid" id="mini-game-note-answers" role="group" aria-label="Choose a note name">
+            <button class="answer-button" type="button" data-answer="C">C</button>
+            <button class="answer-button" type="button" data-answer="D">D</button>
+            <button class="answer-button" type="button" data-answer="E">E</button>
+            <button class="answer-button" type="button" data-answer="F">F</button>
+            <button class="answer-button" type="button" data-answer="G">G</button>
+            <button class="answer-button" type="button" data-answer="A">A</button>
+            <button class="answer-button" type="button" data-answer="B">B</button>
+          </div>
+          <div class="sequence-answer-grid" id="mini-game-sequence-answers" role="group" aria-label="Choose the matching note sequence" hidden></div>
+          <form class="typed-note-answer" id="mini-game-type-form" hidden>
+            <label for="mini-game-type-input">Type the note and press Enter as it reaches the line</label>
+            <div class="typed-note-controls">
+              <input id="mini-game-type-input" type="text" name="note" inputmode="text" autocomplete="off" autocapitalize="characters" maxlength="1" pattern="[A-Ga-g]" placeholder="A–G" required>
+              <button class="primary-button" id="mini-game-type-submit" type="submit">Hit note</button>
+            </div>
+          </form>
+          <div class="feedback" id="mini-game-feedback" aria-live="polite">
+            <span class="feedback-icon" aria-hidden="true">♪</span>
+            <span id="mini-game-feedback-text">Ready, set, read!</span>
+          </div>
+          <button class="next-button" id="mini-game-next" type="button" hidden>Next phrase <span aria-hidden="true">→</span></button>
+        </div>
+        <div class="mini-game-finish" id="mini-game-finish" hidden>
+          <span class="results-sparkle" aria-hidden="true">✦</span>
+          <p class="eyebrow">ROUND COMPLETE</p>
+          <h2 id="mini-game-finish-title">Nice reading!</h2>
+          <p class="mini-game-finish-copy" id="mini-game-finish-copy"></p>
+          <strong class="mini-game-final-score" id="mini-game-final-score">0</strong>
+          <span class="mini-game-score-caption" id="mini-game-score-caption">notes found</span>
+          <button class="primary-button" id="mini-game-replay" type="button"><span>Play again</span><span class="button-arrow" aria-hidden="true">↻</span></button>
+          <button class="text-button" id="mini-game-home" type="button">Back to dashboard</button>
+        </div>
+        <p class="game-footnote" id="mini-game-footnote">Both treble and bass clef</p>
+      </section>
+
+      <section class="tutorial-screen" id="tutorial-screen" aria-labelledby="tutorial-title" hidden>
+        <div class="tutorial-header">
+          <button class="back-button" id="tutorial-back-button" type="button"><span aria-hidden="true">←</span> Back</button>
+          <div class="game-title-wrap">
+            <p class="eyebrow" id="tutorial-eyebrow">LESSON PREVIEW</p>
+            <h1 id="tutorial-title">Learn the skill</h1>
+          </div>
+          <span class="tutorial-step">BEFORE YOU START</span>
+        </div>
+        <div class="tutorial-card">
+          <div class="tutorial-intro">
+            <span class="tutorial-icon" id="tutorial-icon" aria-hidden="true">𝄞</span>
+            <div>
+              <p class="eyebrow" id="tutorial-skill">SIGHT READING</p>
+              <h2 id="tutorial-topic">Staff line notes</h2>
+              <p id="tutorial-description"></p>
+            </div>
+          </div>
+          <div class="tutorial-grid">
+            <article>
+              <span>01</span>
+              <h3>What you'll learn</h3>
+              <p id="tutorial-goal"></p>
+            </article>
+            <article>
+              <span>02</span>
+              <h3>How to answer</h3>
+              <p id="tutorial-instructions"></p>
+            </article>
+            <article>
+              <span>03</span>
+              <h3>Try this example</h3>
+              <p id="tutorial-example"></p>
+            </article>
+          </div>
+          <div class="tutorial-tip">
+            <span aria-hidden="true">✦</span>
+            <p><strong>Quick tip:</strong> <span id="tutorial-tip"></span></p>
+          </div>
+          <div class="tutorial-footer">
+            <p>You'll answer 10 questions in treble and bass clef. Take your time and use the examples above.</p>
+            <button class="primary-button" id="tutorial-start-button" type="button">Start lesson <span aria-hidden="true">→</span></button>
+          </div>
+        </div>
+      </section>
+
+      <section class="game-screen" id="game-screen" aria-labelledby="game-title" hidden>
+        <div class="game-header">
+          <button class="back-button" id="back-button" type="button">
+            <span aria-hidden="true">←</span> Skill paths
+          </button>
+          <div class="game-title-wrap">
+            <p class="eyebrow" id="game-eyebrow">STAGE 1</p>
+            <h1 id="game-title">Which note is it?</h1>
+          </div>
+          <div class="score-pill"><span aria-hidden="true">✦</span> <span id="score">0</span></div>
+        </div>
+
+        <div class="game-card">
+          <div class="round-info">
+            <span id="round-label">QUESTION 1 OF 10</span>
+            <span class="game-cue"><span id="clef-label">TREBLE CLEF</span><span class="streak-label" id="streak-label" aria-live="polite"></span></span>
+          </div>
+          <div class="round-progress" aria-hidden="true">
+            <span id="round-progress"></span>
+          </div>
+          <p class="question-prompt" id="question-prompt">Name the note on the staff</p>
+          <div class="staff-wrap" id="staff-wrap"></div>
+          <div class="answer-grid" id="answer-grid" role="group" aria-label="Choose a note name">
+            <button class="answer-button" type="button" data-answer="C">C</button>
+            <button class="answer-button" type="button" data-answer="D">D</button>
+            <button class="answer-button" type="button" data-answer="E">E</button>
+            <button class="answer-button" type="button" data-answer="F">F</button>
+            <button class="answer-button" type="button" data-answer="G">G</button>
+            <button class="answer-button" type="button" data-answer="A">A</button>
+            <button class="answer-button" type="button" data-answer="B">B</button>
+          </div>
+          <div class="feedback" id="feedback" aria-live="polite">
+            <span class="feedback-icon" aria-hidden="true">♪</span>
+            <span id="feedback-text">Take a breath and trust your ears.</span>
+          </div>
+          <button class="next-button" id="next-button" type="button" hidden>
+            Next note <span aria-hidden="true">→</span>
+          </button>
+        </div>
+        <p class="game-footnote">Each challenge has 10 questions · 5 in each clef</p>
+      </section>
+
+      <section class="results-screen" id="results-screen" aria-labelledby="results-title" hidden>
+        <div class="results-card">
+          <div class="results-sparkle" aria-hidden="true">✦</div>
+          <p class="eyebrow">THAT'S A WRAP</p>
+          <h1 id="results-title">Lovely playing.</h1>
+          <p class="results-copy" id="results-copy"></p>
+          <div class="results-score">
+            <span class="results-score-number" id="final-score">0</span>
+            <span>correct answers</span>
+          </div>
+          <p class="stage-progress-result" id="stage-progress-result"></p>
+          <button class="primary-button" id="play-again-button" type="button">
+            <span>Play again</span>
+            <span class="button-arrow" aria-hidden="true">↻</span>
+          </button>
+          <button class="text-button" id="home-button" type="button">Back to skill paths</button>
+        </div>
+      </section>
+
+      <section class="account-screen" id="account-screen" aria-labelledby="account-title" hidden>
+        <div class="account-header">
+          <button class="back-button" id="account-back-button" type="button"><span aria-hidden="true">←</span> Dashboard</button>
+          <div class="game-title-wrap">
+            <p class="eyebrow">YOUR NOTELY ACCOUNT</p>
+            <h1 id="account-title">Account settings</h1>
+          </div>
+          <span></span>
+        </div>
+        <div class="account-layout">
+          <aside class="account-profile-card">
+            <span class="account-avatar" id="account-avatar" aria-hidden="true">N</span>
+            <h2 id="account-name">Your name</h2>
+            <p id="account-streak">0 day practice streak</p>
+            <span class="account-member-badge">NOTELY MEMBER</span>
+          </aside>
+          <div class="account-settings">
+            <section class="account-setting-group">
+              <div class="account-setting-heading">
+                <div><p class="eyebrow">PROFILE</p><h2>Personal details</h2></div>
+                <span>Saved in cookies</span>
+              </div>
+              <label for="account-name-input">Display name</label>
+              <input id="account-name-input" type="text" maxlength="24" autocomplete="given-name" />
+              <button class="secondary-action-button" id="save-account-button" type="button">Save profile</button>
+              <p class="account-feedback" id="account-feedback" role="status"></p>
+            </section>
+            <section class="account-setting-group">
+              <div class="account-setting-heading">
+                <div><p class="eyebrow">PREFERENCES</p><h2>Practice preferences</h2></div>
+              </div>
+              <label class="account-toggle-row" for="account-sound-toggle">
+                <span><strong>Practice sounds</strong><small>Play gentle feedback sounds during lessons.</small></span>
+                <input id="account-sound-toggle" type="checkbox" />
+              </label>
+              <label class="account-toggle-row" for="account-reduced-motion-toggle">
+                <span><strong>Reduce motion</strong><small>Minimize animations and moving effects.</small></span>
+                <input id="account-reduced-motion-toggle" type="checkbox" />
+              </label>
+              <label class="account-toggle-row" for="account-reminders-toggle">
+                <span><strong>Practice reminders</strong><small>Show a gentle reminder on your dashboard.</small></span>
+                <input id="account-reminders-toggle" type="checkbox" />
+              </label>
+            </section>
+            <section class="account-setting-group account-danger-group">
+              <div class="account-setting-heading">
+                <div><p class="eyebrow">PROFILE DATA</p><h2>Reset profile</h2></div>
+              </div>
+              <p>Clear your name, progress, badges, Notes, and preferences from this browser.</p>
+              <button class="logout-button" id="reset-profile-button" type="button">Reset profile</button>
+            </section>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>MADE FOR YOUR NEXT LITTLE BREAK <span aria-hidden="true">♡</span></footer>
+  </body>
+</html>
