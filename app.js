@@ -1,3 +1,18 @@
+const worldScreen = document.querySelector("#world-screen");
+const worldBackButton = document.querySelector("#world-back-button");
+const worldSummary = document.querySelector("#world-summary");
+const worldNodes = document.querySelector("#world-nodes");
+const worldPlayer = document.querySelector("#world-player");
+const worldPanel = document.querySelector("#world-panel");
+const openWorldButton = document.querySelector("#open-world-button");
+const worldWidgetStatus = document.querySelector("#world-widget-status");
+const bossHud = document.querySelector("#boss-hud");
+const bossHearts = document.querySelector("#boss-hearts");
+const bossFighter = document.querySelector("#boss-fighter");
+const bossHealthBar = document.querySelector("#boss-health-bar");
+const bossHealthLabel = document.querySelector("#boss-health-label");
+const bossName = document.querySelector("#boss-name");
+const resultsTitle = document.querySelector("#results-title");
 const dashboard = document.querySelector("#dashboard");
 const landingScreen = document.querySelector("#landing-screen");
 const pathScreen = document.querySelector("#path-screen");
@@ -284,6 +299,33 @@ function createSkillProgress() {
     stageProgress: Array.from({ length: 10 }, createStageProgress),
   };
 }
+const BOSS_HP = 7;
+const PLAYER_HEARTS = 3;
+const BOSS_FIRST_WIN_NOTES = 25;
+const BOSS_REPEAT_WIN_NOTES = 5;
+const BOSSES = [
+  {
+    stage: 1, zone: "Lullaby Meadow", name: "Metro the Metronome", icon: "⏱️", scenery: "🌳", x: 9, y: 78,
+    intro: "Tick. Tock. Only a true reader can keep up with my beat! Name the line notes to land a hit.",
+    defeat: "My pendulum... has stopped swinging!",
+  },
+  {
+    stage: 2, zone: "Cymbal Caves", name: "Crash the Cymbal Golem", icon: "🥁", scenery: "⛰️", x: 33, y: 46,
+    intro: "CRASH! The spaces between the lines echo in my caves. Find the right note or be shattered!",
+    defeat: "My cymbals... have gone quiet.",
+  },
+  {
+    stage: 3, zone: "Harmony Harbor", name: "Captain Cello", icon: "🎻", scenery: "🌊", x: 56, y: 60,
+    intro: "Ahoy, reader! Lines and spaces tangled together — can you steer through the storm?",
+    defeat: "Smooth sailing for you, matey.",
+  },
+  {
+    stage: 4, zone: "Ledger Peaks", name: "Diva Soprano", icon: "🎤", scenery: "🏔️", x: 78, y: 38,
+    intro: "Higher! Lower! My notes live beyond the staff. Read the ledger lines if you dare!",
+    defeat: "Bravo... you hit every note.",
+  },
+];
+const WORLD_CASTLE = { zone: "The Grand Concert Hall", icon: "🏰", x: 92, y: 17 };
 const SKILL_PATHS = [
   {
     id: "sight-reading",
@@ -440,6 +482,10 @@ const KEY_SIGNATURE_PAIRS = [
   { major: "A-flat major", minor: "F minor", type: "flat", count: 4, majorRoot: "A", minorRoot: "F" },
   { major: "D-flat major", minor: "B-flat minor", type: "flat", count: 5, majorRoot: "D", minorRoot: "B" },
 ];
+let currentBoss = null;
+let bossHp = 0;
+let playerHearts = 0;
+let worldPosition = 0;
 let currentSkillTreeId = "";
 let skillTreeReturnScreen = "path";
 let selectedSkillNodeId = "";
@@ -528,6 +574,9 @@ function normalizeProfile(parsed) {
       : 1;
     return [skillId, { highestUnlockedStage, stageProgress }];
   }));
+  parsed.bossesDefeated = Array.isArray(parsed.bossesDefeated)
+    ? [...new Set(parsed.bossesDefeated.filter((index) => Number.isInteger(index) && index >= 0 && index < BOSSES.length))]
+    : [];
   parsed.stageOneComplete = parsed.stageProgress[0].attempts >= 5 && parsed.stageProgress[0].hasPerfect;
   parsed.bestStageOneScore = parsed.stageProgress[0].bestScore;
   const savedPathSelections = parsed.learningPathSelections && typeof parsed.learningPathSelections === "object"
@@ -679,6 +728,7 @@ function showScreen(screen) {
   shopScreen.hidden = screen !== "shop";
   albumScreen.hidden = screen !== "album";
   skillTreeScreen.hidden = screen !== "skill-tree";
+  worldScreen.hidden = screen !== "world";
   const isPublicScreen = screen === "landing" || screen === "signup";
   publicNav.hidden = !isPublicScreen;
   publicProfileButton.hidden = !isPublicScreen;
@@ -949,6 +999,7 @@ function renderDashboard() {
   statBest.textContent = bestScore ? `${bestScore}/10` : "—";
   statPerfect.textContent = progress.hasPerfect ? "Earned" : "Not yet";
   dashboardNotes.textContent = `${profile.studioNotes} Notes`;
+  worldWidgetStatus.textContent = `${profile.bossesDefeated.length} / ${BOSSES.length} bosses defeated`;
   pathWidgetStatus.textContent = "Four skill trees · choose your starting point";
   noteDashBest.textContent = `Personal best: ${profile.miniGameStats.noteDashBest}`;
   staffSequenceBest.textContent = `Personal best: ${profile.miniGameStats.staffSequenceBest || "—"}/5`;
@@ -987,6 +1038,21 @@ function formatNotes(amount) {
   return `${amount} ${amount === 1 ? "Note" : "Notes"}`;
 }
 
+const STUDIO_ASSET_ITEMS = new Set([
+  "practice-piano", "grand-piano", "acoustic-guitar", "violin", "drum-kit", "studio-cat", "music-dog", "songbird",
+  "potted-plant", "book-shelf", "beanbag", "wall-clock", "practice-rug",
+]);
+
+function studioItemImage(item) {
+  if (item.category === "poster") return `assets/studio/poster-${item.id}.jpg`;
+  return STUDIO_ASSET_ITEMS.has(item.id) ? `assets/studio/${item.id}.png` : "";
+}
+
+function studioItemVisual(item) {
+  const src = studioItemImage(item);
+  return src ? `<img src="${src}" alt="" loading="lazy" draggable="false">` : item.icon;
+}
+
 function getStudioItem(itemId) {
   return STUDIO_ITEMS.find((item) => item.id === itemId);
 }
@@ -1007,29 +1073,16 @@ function renderStudio() {
   );
   studioRoom.innerHTML = `
     <div class="studio-room-wall">
-      <div class="studio-window" aria-hidden="true"><span>☀</span></div>
-      <div class="room-poster poster-${poster.id}">
-        <span>${poster.icon}</span>
-        <strong>${poster.name}</strong>
-      </div>
-      <div class="room-instrument">
-        <span>${instrument.icon}</span>
-        <small>${instrument.name}</small>
-      </div>
-      <div class="room-pet${pet.id === "no-pet" ? " is-empty" : ""}">
-        <span>${pet.icon}</span>
-        <small>${pet.name}</small>
-      </div>
-      <div class="room-decor decor-${decor.id}">
-        <span>${decor.icon}</span>
-        <small>${decor.name}</small>
-      </div>
-      <div class="studio-floor" aria-hidden="true"></div>
+      <div class="room-poster poster-${poster.id}">${studioItemVisual(poster)}</div>
+      <div class="room-decor decor-${decor.id}">${studioItemVisual(decor)}</div>
+      <div class="room-instrument instrument-${instrument.id}">${studioItemVisual(instrument)}</div>
+      <div class="room-pet${pet.id === "no-pet" ? " is-empty" : ""}">${pet.id === "no-pet" ? "" : studioItemVisual(pet)}</div>
+      <div class="room-light" aria-hidden="true"></div>
     </div>`;
   studioEquipment.innerHTML = STUDIO_CATEGORIES.map((category) => {
     const item = getStudioItem(equipped[category.id]);
     return `<div class="studio-equipment-slot">
-      <span class="studio-slot-icon" aria-hidden="true">${item.icon}</span>
+      <span class="studio-slot-icon" aria-hidden="true">${studioItemVisual(item)}</span>
       <span class="studio-slot-copy"><small>${category.label}</small><strong>${item.name}</strong></span>
       <button class="studio-change-button" type="button" data-shop-category="${category.id}">Change</button>
     </div>`;
@@ -1057,7 +1110,7 @@ function renderShop() {
     const action = owned ? "equip" : "buy";
     const categoryLabel = STUDIO_CATEGORIES.find((category) => category.id === item.category).label;
     return `<article class="shop-item-card${owned ? " is-owned" : ""}">
-      <div class="shop-item-visual category-${item.category}" aria-hidden="true">${item.icon}</div>
+      <div class="shop-item-visual category-${item.category}" aria-hidden="true">${studioItemVisual(item)}</div>
       <span class="shop-item-category">${categoryLabel}</span>
       <h3>${item.name}</h3>
       <p>${item.description}</p>
@@ -1274,6 +1327,7 @@ function startGameForSkillStage(
     return;
   }
 
+  currentBoss = null;
   currentGameSkillId = skillId;
   developerPreview = fromDeveloper;
   tutorialReturnScreen = returnScreen;
@@ -1318,6 +1372,17 @@ function beginCurrentLesson() {
     : `${skill.title.toUpperCase()} · TOPIC ${currentStage}`;
   gameTitle.textContent = skill.nodes[currentStage - 1].title;
   document.querySelector(".game-footnote").textContent = `${skill.title} challenge · 10 questions`;
+  bossHud.hidden = !currentBoss;
+  if (currentBoss) {
+    bossHp = BOSS_HP;
+    playerHearts = PLAYER_HEARTS;
+    gameEyebrow.textContent = `BOSS BATTLE · ${currentBoss.zone.toUpperCase()}`;
+    gameTitle.textContent = currentBoss.name;
+    document.querySelector(".game-footnote").textContent = `Land ${BOSS_HP} hits before you lose all ${PLAYER_HEARTS} hearts`;
+    bossFighter.textContent = currentBoss.icon;
+    bossName.textContent = currentBoss.name;
+    updateBossHud();
+  }
   showScreen("game");
   nextRound();
   window.scrollTo({ top: 0, behavior: "smooth" });
@@ -2327,6 +2392,10 @@ function leaveMiniGame() {
 }
 
 function nextRound() {
+  if (currentBoss && (bossHp <= 0 || playerHearts <= 0)) {
+    finishBossBattle();
+    return;
+  }
   if (currentRound >= TOTAL_ROUNDS) {
     finishGame();
     return;
@@ -2339,8 +2408,8 @@ function nextRound() {
     : createTopicQuestion(currentGameSkillId, currentStage, currentClef, currentRound);
   currentNote = currentQuestion.note ?? null;
   answered = false;
-  roundLabel.textContent = `QUESTION ${currentRound} OF ${TOTAL_ROUNDS}`;
-  roundProgress.style.width = `${((currentRound - 1) / TOTAL_ROUNDS) * 100}%`;
+  roundLabel.textContent = currentBoss ? `ATTACK ${currentRound}` : `QUESTION ${currentRound} OF ${TOTAL_ROUNDS}`;
+  roundProgress.style.width = currentBoss ? `${((BOSS_HP - bossHp) / BOSS_HP) * 100}%` : `${((currentRound - 1) / TOTAL_ROUNDS) * 100}%`;
   streakLabel.textContent = streak > 1 ? `✦ ${streak} in a row` : "";
   clefLabel.textContent = currentClef.toUpperCase() + " CLEF";
   questionPrompt.textContent = currentQuestion.prompt;
@@ -2388,6 +2457,16 @@ function handleAnswer(event) {
   nextButton.textContent = currentRound === TOTAL_ROUNDS
     ? "See your score"
     : currentQuestion.type === "note" ? "Next note" : "Next question";
+  if (currentBoss) {
+    if (isCorrect) bossHp -= 1;
+    else playerHearts -= 1;
+    feedbackText.textContent = isCorrect
+      ? `Direct hit! ${currentQuestion.answerLabel} was right.`
+      : `${currentBoss.name} strikes back! The answer was ${currentQuestion.answerLabel}.`;
+    updateBossHud(isCorrect ? "boss-hit" : "player-hit");
+    roundProgress.style.width = `${((BOSS_HP - bossHp) / BOSS_HP) * 100}%`;
+    nextButton.textContent = bossHp <= 0 ? "Claim victory" : playerHearts <= 0 ? "Face defeat" : "Attack again";
+  }
   nextButton.insertAdjacentHTML("beforeend", ' <span aria-hidden="true">→</span>');
   nextButton.hidden = false;
 }
@@ -2395,6 +2474,9 @@ function handleAnswer(event) {
 function finishGame() {
   if (gameFinished) return;
   gameFinished = true;
+  resultsTitle.textContent = "Lovely playing.";
+  homeButton.textContent = "Back to skill paths";
+  playAgainButton.querySelector("span").textContent = "Play again";
   const noteReward = LESSON_NOTE_REWARD + (score === TOTAL_ROUNDS ? PERFECT_NOTE_BONUS : 0);
   finalScore.textContent = `${score}/${TOTAL_ROUNDS}`;
   if (profile.developerMode) {
@@ -2485,6 +2567,7 @@ signupForm.addEventListener("submit", (event) => {
     stageProgress: STAGES.map(() => ({ attempts: 0, hasPerfect: false, bestScore: 0, perfectRuns: 0 })),
     skillProgress: Object.fromEntries(TRACKED_SKILL_IDS.map((skillId) => [skillId, createSkillProgress()])),
     miniGameStats: { noteDashBest: 0, staffSequenceBest: 0, typedNoteBest: 0 },
+    bossesDefeated: [],
     studioNotes: 0,
     ownedStudioItems: [...FREE_STUDIO_ITEM_IDS],
     equippedStudioItems: { ...DEFAULT_EQUIPPED_STUDIO_ITEMS },
@@ -2587,19 +2670,21 @@ chooseStartButton.addEventListener("click", saveSkillStartingPoint);
 practiceSelectedButton.addEventListener("click", practiceSelectedSkillTopic);
 tutorialBackButton.addEventListener("click", closeTutorial);
 tutorialStartButton.addEventListener("click", beginCurrentLesson);
-playAgainButton.addEventListener("click", () => startGameForSkillStage(
-  currentGameSkillId,
-  currentStage,
-  developerPreview,
-  tutorialReturnScreen,
-  false,
-));
+playAgainButton.addEventListener("click", () => {
+  if (currentBoss) {
+    startBossBattle(currentBoss.index);
+    return;
+  }
+  startGameForSkillStage(currentGameSkillId, currentStage, developerPreview, tutorialReturnScreen, false);
+});
 backButton.addEventListener("click", () => {
-  if (developerPreview) openDeveloperScreen();
+  if (currentBoss) openWorld();
+  else if (developerPreview) openDeveloperScreen();
   else openPracticeMenu();
 });
 homeButton.addEventListener("click", () => {
-  if (developerPreview) openDeveloperScreen();
+  if (currentBoss) openWorld();
+  else if (developerPreview) openDeveloperScreen();
   else openPracticeMenu();
 });
 nextButton.addEventListener("click", nextRound);
@@ -2612,5 +2697,162 @@ miniGameNoteAnswers.addEventListener("click", handleDashAnswer);
 miniGameSequenceAnswers.addEventListener("click", handleSequenceAnswer);
 miniGameTypeForm.addEventListener("submit", handleTypedNoteAnswer);
 miniGameNextButton.addEventListener("click", nextMiniGameQuestion);
+
+function updateBossHud(hitClass = "") {
+  bossHearts.textContent = "♥".repeat(Math.max(playerHearts, 0)) + "♡".repeat(PLAYER_HEARTS - Math.max(playerHearts, 0));
+  bossHearts.setAttribute("aria-label", `${playerHearts} of ${PLAYER_HEARTS} hearts left`);
+  bossHealthBar.style.width = `${(Math.max(bossHp, 0) / BOSS_HP) * 100}%`;
+  bossHealthLabel.setAttribute("aria-label", `${currentBoss.name} health: ${Math.max(bossHp, 0)} of ${BOSS_HP}`);
+  bossHud.classList.remove("boss-hit", "player-hit");
+  if (hitClass) {
+    void bossHud.offsetWidth;
+    bossHud.classList.add(hitClass);
+  }
+}
+
+function isBossUnlocked(index) {
+  return profile.developerMode || index === 0 || profile.bossesDefeated.includes(index - 1);
+}
+
+function startBossBattle(index) {
+  if (!isBossUnlocked(index)) return;
+  const boss = BOSSES[index];
+  currentGameSkillId = "sight-reading";
+  currentStage = boss.stage;
+  developerPreview = profile.developerMode;
+  tutorialReturnScreen = "world";
+  beginCurrentLessonAsBoss(boss, index);
+}
+
+function beginCurrentLessonAsBoss(boss, index) {
+  currentBoss = { ...boss, index };
+  beginCurrentLesson();
+}
+
+function finishBossBattle() {
+  if (gameFinished) return;
+  gameFinished = true;
+  const boss = currentBoss;
+  const won = bossHp <= 0;
+  const firstWin = won && !profile.bossesDefeated.includes(boss.index);
+  const reward = won ? (firstWin ? BOSS_FIRST_WIN_NOTES : BOSS_REPEAT_WIN_NOTES) : 0;
+  finalScore.textContent = `${score}/${currentRound}`;
+  resultsTitle.textContent = won ? `${boss.name} defeated!` : "You were knocked out";
+  homeButton.textContent = "Back to the world";
+  playAgainButton.querySelector("span").textContent = won ? "Fight again" : "Try again";
+  if (profile.developerMode) {
+    resultsCopy.textContent = "Developer preview complete. This battle did not change your progress or Notes.";
+    stageProgressResult.textContent = "Preview only — your saved data is unchanged.";
+    showScreen("results");
+    return;
+  }
+  const progress = getStageProgress("sight-reading", boss.stage);
+  progress.attempts += 1;
+  progress.bestScore = Math.max(progress.bestScore, score);
+  if (won && playerHearts === PLAYER_HEARTS) {
+    progress.hasPerfect = true;
+    progress.perfectRuns += 1;
+  }
+  if (won) {
+    if (firstWin) profile.bossesDefeated.push(boss.index);
+    profile.studioNotes += reward;
+    profile.highestUnlockedStage = Math.max(profile.highestUnlockedStage, Math.min(boss.stage + 1, STAGES.length));
+    updatePracticeStreak();
+  }
+  profile.stageOneComplete = stageIsComplete(profile.stageProgress[0]);
+  profile.bestStageOneScore = profile.stageProgress[0].bestScore;
+  saveProfile();
+  const next = BOSSES[boss.index + 1];
+  resultsCopy.textContent = won
+    ? `"${boss.defeat}" You earned ${formatNotes(reward)}${playerHearts === PLAYER_HEARTS ? " with a flawless fight" : ""}.`
+    : `${boss.name} was too strong this time. Review the notes and try again.`;
+  stageProgressResult.textContent = won
+    ? firstWin
+      ? next ? `${next.zone} is now open — ${next.name} awaits.` : "You cleared every boss in the realm so far. The Grand Concert Hall is still under construction!"
+      : "You already cleared this zone — nice rematch."
+    : `Boss health left: ${bossHp} of ${BOSS_HP}.`;
+  showScreen("results");
+}
+
+function placeWorldPlayer() {
+  const spot = BOSSES[worldPosition];
+  worldPlayer.style.left = `${spot.x}%`;
+  worldPlayer.style.top = `${spot.y}%`;
+}
+
+function renderWorld() {
+  const defeated = profile.bossesDefeated.length;
+  worldSummary.textContent = `${defeated} / ${BOSSES.length} bosses`;
+  worldNodes.innerHTML = BOSSES.map((boss, index) => {
+    const unlocked = isBossUnlocked(index);
+    const beaten = profile.bossesDefeated.includes(index);
+    const state = beaten ? "is-defeated" : unlocked ? "is-open" : "is-locked";
+    return `<button class="world-node ${state}${index === worldPosition ? " is-current" : ""}" type="button" data-boss="${index}" style="left:${boss.x}%;top:${boss.y}%" aria-label="${boss.zone}: ${boss.name}${beaten ? ", defeated" : unlocked ? "" : ", locked"}">
+      <span class="world-scenery" aria-hidden="true">${boss.scenery}</span>
+      <span class="world-node-icon" aria-hidden="true">${unlocked ? boss.icon : "🔒"}</span>
+      <span class="world-node-label">${boss.zone}${beaten ? " ✓" : ""}</span>
+    </button>`;
+  }).join("") + `<div class="world-node is-locked world-castle" style="left:${WORLD_CASTLE.x}%;top:${WORLD_CASTLE.y}%" aria-label="${WORLD_CASTLE.zone}, coming soon">
+      <span class="world-node-icon" aria-hidden="true">${WORLD_CASTLE.icon}</span>
+      <span class="world-node-label">Coming soon</span>
+    </div>`;
+  placeWorldPlayer();
+  renderWorldPanel();
+}
+
+function renderWorldPanel() {
+  const boss = BOSSES[worldPosition];
+  const unlocked = isBossUnlocked(worldPosition);
+  const beaten = profile.bossesDefeated.includes(worldPosition);
+  const previous = BOSSES[worldPosition - 1];
+  worldPanel.innerHTML = `
+    <div class="world-panel-icon" aria-hidden="true">${unlocked ? boss.icon : "🔒"}</div>
+    <div class="world-panel-copy">
+      <p class="eyebrow">${boss.zone.toUpperCase()} · BOSS ${worldPosition + 1} OF ${BOSSES.length}</p>
+      <h2>${unlocked ? boss.name : "A mysterious boss"}</h2>
+      <p>${unlocked ? boss.intro : `Defeat ${previous.name} to open this zone.`}</p>
+      ${unlocked ? `<p class="world-panel-topic">Topic: ${STAGES[boss.stage - 1].title} · land ${BOSS_HP} hits, ${PLAYER_HEARTS} hearts</p>` : ""}
+    </div>
+    <button class="primary-button" type="button" data-fight="${worldPosition}" ${unlocked ? "" : "disabled"}>
+      <span>${beaten ? "Rematch" : "Fight boss"}</span><span class="button-arrow" aria-hidden="true">⚔</span>
+    </button>`;
+}
+
+function openWorld() {
+  worldPosition = Math.min(Math.max(worldPosition, 0), BOSSES.length - 1);
+  const firstOpen = BOSSES.findIndex((_, index) => isBossUnlocked(index) && !profile.bossesDefeated.includes(index));
+  if (firstOpen >= 0 && !worldScreen.dataset.visited) worldPosition = firstOpen;
+  worldScreen.dataset.visited = "true";
+  renderWorld();
+  showScreen("world");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function moveWorldPlayer(index) {
+  if (index < 0 || index >= BOSSES.length) return;
+  worldPosition = index;
+  worldNodes.querySelectorAll(".world-node[data-boss]").forEach((node) => {
+    node.classList.toggle("is-current", Number(node.dataset.boss) === index);
+  });
+  placeWorldPlayer();
+  renderWorldPanel();
+}
+
+worldNodes.addEventListener("click", (event) => {
+  const node = event.target.closest("[data-boss]");
+  if (node) moveWorldPlayer(Number(node.dataset.boss));
+});
+worldPanel.addEventListener("click", (event) => {
+  const button = event.target.closest("[data-fight]");
+  if (button) startBossBattle(Number(button.dataset.fight));
+});
+worldBackButton.addEventListener("click", renderDashboard);
+openWorldButton.addEventListener("click", openWorld);
+document.addEventListener("keydown", (event) => {
+  if (worldScreen.hidden || event.target.closest("input, textarea")) return;
+  if (event.key === "ArrowRight") moveWorldPlayer(worldPosition + 1);
+  else if (event.key === "ArrowLeft") moveWorldPlayer(worldPosition - 1);
+  else if (event.key === "Enter" && event.target === document.body) startBossBattle(worldPosition);
+});
 
 initializeProfile();

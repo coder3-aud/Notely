@@ -321,6 +321,14 @@
             </button>
           </div>
         </section>
+        <button class="path-widget world-widget" id="open-world-button" type="button" aria-label="Enter the Melody Realm">
+          <span class="path-widget-icon" aria-hidden="true">⚔</span>
+          <span class="path-widget-copy">
+            <strong>Melody Realm</strong>
+            <span id="world-widget-status">Explore the world · defeat music bosses</span>
+          </span>
+          <span class="path-widget-arrow" aria-hidden="true">→</span>
+        </button>
         <button class="path-widget" id="open-path-button" type="button" aria-label="Choose a skill path">
           <span class="path-widget-icon" aria-hidden="true">♬</span>
           <span class="path-widget-copy">
@@ -584,6 +592,26 @@
         </div>
       </section>
 
+      <section class="world-screen" id="world-screen" aria-labelledby="world-title" hidden>
+        <div class="path-screen-header">
+          <button class="back-button" id="world-back-button" type="button"><span aria-hidden="true">←</span> Dashboard</button>
+          <div class="game-title-wrap">
+            <p class="eyebrow">THE MELODY REALM</p>
+            <h1 id="world-title">Choose your battle</h1>
+          </div>
+          <span class="skill-tree-summary" id="world-summary">0 / 4 bosses</span>
+        </div>
+        <div class="world-map" id="world-map" role="group" aria-label="Melody Realm map. Use the arrow keys to walk between bosses.">
+          <div class="world-sky" aria-hidden="true"><span>♪</span><span>♫</span><span>♩</span><span>♬</span></div>
+          <svg class="world-road" viewBox="0 0 1000 500" preserveAspectRatio="none" aria-hidden="true">
+            <path id="world-road-path" d="M90 390 C200 300 260 200 330 230 S470 380 560 300 S700 140 780 190 S900 140 920 90" />
+          </svg>
+          <div class="world-nodes" id="world-nodes"></div>
+          <div class="world-player" id="world-player" aria-hidden="true"><span>♪</span></div>
+        </div>
+        <section class="world-panel" id="world-panel" aria-live="polite"></section>
+      </section>
+
       <section class="game-screen" id="game-screen" aria-labelledby="game-title" hidden>
         <div class="game-header">
           <button class="back-button" id="back-button" type="button">
@@ -597,6 +625,18 @@
         </div>
 
         <div class="game-card">
+          <div class="boss-hud" id="boss-hud" hidden>
+            <div class="boss-side boss-side-player">
+              <span class="boss-fighter" aria-hidden="true">♪</span>
+              <span class="boss-hearts" id="boss-hearts" aria-label="Hearts left"></span>
+            </div>
+            <div class="boss-vs" aria-hidden="true">VS</div>
+            <div class="boss-side boss-side-enemy">
+              <span class="boss-fighter" id="boss-fighter" aria-hidden="true"></span>
+              <div class="boss-health" role="img" id="boss-health-label"><span id="boss-health-bar"></span></div>
+              <strong id="boss-name"></strong>
+            </div>
+          </div>
           <div class="round-info">
             <span id="round-label">QUESTION 1 OF 10</span>
             <span class="game-cue"><span id="clef-label">TREBLE CLEF</span><span class="streak-label" id="streak-label" aria-live="polite"></span></span>
