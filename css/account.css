@@ -1,0 +1,34 @@
+.account-screen { width: min(100% - 40px, 920px); margin: 0 auto; padding: 38px 0 44px; }
+.account-header { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; margin-bottom: 22px; }
+.account-layout { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 16px; align-items: start; }
+.account-profile-card { position: sticky; top: 20px; display: flex; align-items: center; flex-direction: column; padding: 28px 18px; border: 1px solid #e3e9df; border-radius: 18px; background: linear-gradient(145deg, #eef5ea, #fffefa); text-align: center; }
+.account-avatar { width: 74px; height: 74px; display: grid; place-items: center; border-radius: 50%; background: #f0c5ae; color: #744f40; font: 800 28px "Manrope", sans-serif; }
+.account-profile-card h2 { margin: 14px 0 4px; color: #40584a; font: 700 18px "Manrope", sans-serif; }
+.account-profile-card p { margin: 0; color: #87948b; font-size: 11px; overflow-wrap: anywhere; }
+.account-member-badge { margin-top: 15px; padding: 6px 9px; border: 1px solid #dce8d8; border-radius: 999px; background: #f7faf5; color: #66806d; font-size: 7px; font-weight: 800; letter-spacing: .8px; }
+.account-settings { display: flex; flex-direction: column; gap: 12px; }
+.account-setting-group { padding: 20px; border: 1px solid #e4eae1; border-radius: 16px; background: rgba(255,255,252,.86); }
+.account-setting-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
+.account-setting-heading .eyebrow { margin-bottom: 5px; font-size: 8px; }
+.account-setting-heading h2 { margin: 0; color: #40584a; font: 700 17px "Manrope", sans-serif; }
+.account-setting-heading > span { color: #8d9991; font-size: 8px; }
+.account-setting-group > label:not(.account-toggle-row) { display: block; margin: 13px 0 7px; color: #53665a; font-size: 10px; font-weight: 700; }
+.account-setting-group input[type="text"] { width: 100%; min-height: 43px; padding: 0 12px; border: 1px solid #dde5da; border-radius: 9px; background: #fbfcf9; color: #40594a; font: inherit; font-size: 12px; }
+.account-setting-group input:focus { border-color: #83aa8a; outline: 3px solid rgba(131,170,138,.16); }
+.secondary-action-button { min-height: 38px; margin-top: 13px; padding: 8px 13px; border: 1px solid #bfd1bb; border-radius: 9px; background: #eef5eb; color: #4e7558; font-size: 10px; font-weight: 800; cursor: pointer; }
+.secondary-action-button:hover { border-color: #97bc95; background: #e4efe1; }
+.account-feedback { min-height: 14px; margin: 8px 0 0; color: #617f68; font-size: 9px; }
+.account-toggle-row, .account-security-row { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 13px 0; border-top: 1px solid #edf0ea; }
+.account-toggle-row:first-of-type, .account-security-row { border-top: 0; }
+.account-toggle-row > span, .account-security-row > span:first-child { display: flex; flex-direction: column; gap: 4px; }
+.account-toggle-row strong, .account-security-row strong { color: #52655a; font-size: 11px; }
+.account-toggle-row small, .account-security-row small { color: #8a968f; font-size: 9px; line-height: 1.4; }
+.account-toggle-row input { width: 35px; height: 20px; accent-color: #557e60; cursor: pointer; }
+.account-security-status { padding: 5px 8px; border-radius: 999px; background: #eaf4e7; color: #52785b; font-size: 7px; font-weight: 800; letter-spacing: .6px; }
+.account-danger-group > p { margin: 0; color: #829087; font-size: 10px; line-height: 1.5; }
+.logout-button { min-height: 38px; margin-top: 13px; padding: 8px 13px; border: 1px solid #e6b5aa; border-radius: 9px; background: #fff3ef; color: #a05240; font-size: 10px; font-weight: 800; cursor: pointer; }
+.logout-button:hover { border-color: #d89484; background: #fde9e3; }
+  font-weight: 700;
+}
+
+main { min-height: calc(100vh - 128px); }

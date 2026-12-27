@@ -1,0 +1,34 @@
+.hand-trainer-screen { width: min(100% - 40px, 880px); margin: 0 auto; padding: 38px 0; }
+.hand-trainer-card { padding: 24px; border: 1px solid #e6ebe2; border-radius: 20px; background: #fff; color: #526a59; }
+.hand-trainer-card p { line-height: 1.5; }
+.hand-trainer-controls { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 12px; }
+.hand-trainer-controls label, .hand-trainer-midi label { display: grid; gap: 5px; font-size: 13px; font-weight: 700; }
+.hand-trainer-controls label span { font-size: 11px; font-weight: 400; }
+.hand-trainer-card select, .hand-trainer-card input[type="number"] { width: 100%; min-height: 42px; padding: 8px; border: 1px solid #cbd9ce; border-radius: 8px; background: #fff; color: #344f3c; font: inherit; }
+.hand-trainer-midi { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 18px; }
+.hand-trainer-midi select { width: auto; min-width: 180px; }
+.hand-trainer-midi p { width: 100%; margin: 0; font-size: 13px; }
+.hand-trainer-note { color: #687e6d; font-size: 12px; }
+.hand-trainer-circles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin: 20px 0; }
+.hand-trainer-circles section { min-width: 0; padding: 14px; border-radius: 14px; background: #f5f8f2; text-align: center; }
+.hand-trainer-circles h2 { margin: 0; font-size: 16px; }
+.hand-trainer-circles svg { display: block; width: min(100%, 300px); margin: auto; }
+.hand-trainer-circles p { margin: 6px 0; font-size: 12px; }
+.hand-trainer-circle-track { fill: none; stroke: #d7e5d8; stroke-width: 5; }
+.hand-trainer-circle-duration { fill: none; stroke: #79a987; stroke-width: 6; }
+.hand-trainer-circle-tick { stroke: #9ab19f; stroke-width: 2; }
+.hand-trainer-circle-note { fill: #426d50; font-size: 11px; font-weight: 700; }
+.hand-trainer-playhead { stroke: #d08d48; stroke-width: 3; stroke-linecap: round; }
+.hand-trainer-center { fill: #637c69; font-size: 13px; font-weight: 700; }
+.hand-trainer-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.hand-trainer-actions .text-button { margin-top: 0; }
+.hand-trainer-actions button:disabled, .hand-trainer-midi button:disabled { opacity: .5; cursor: default; }
+.hand-trainer-check { display: flex; align-items: center; gap: 6px; font-size: 13px; }
+.hand-trainer-feedback { min-height: 1.5em; font-weight: 700; }
+@media (max-width: 600px) {
+  .hand-trainer-screen { padding-top: 24px; }
+  .hand-trainer-card { padding: 16px; }
+  .hand-trainer-controls { grid-template-columns: 1fr 1fr; }
+  .hand-trainer-controls label:first-child { grid-column: 1 / -1; }
+  .hand-trainer-circles { grid-template-columns: 1fr; }
+}

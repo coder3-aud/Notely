@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { createMidiInput, pitchClassForNote } from "../midi-input.mjs";
+import { createMidiInput, pitchClassForNote } from "../scripts/midi-input.mjs";
 
 class MidiInput extends EventTarget {
   state = "connected";

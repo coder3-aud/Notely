@@ -10,6 +10,17 @@
     />
     <title>Notely — your music practice, made fun</title>
     <link rel="stylesheet" href="styles.css" />
+    <script src="scripts/shared.js" defer></script>
+    <script src="scripts/profile.js" defer></script>
+    <script src="scripts/navigation.js" defer></script>
+    <script src="scripts/studio.js" defer></script>
+    <script src="scripts/album.js" defer></script>
+    <script src="scripts/lessons.js" defer></script>
+    <script src="scripts/music.js" defer></script>
+    <script src="scripts/mini-games.js" defer></script>
+    <script src="scripts/world.js" defer></script>
+    <script src="scripts/hand-trainer.js" defer></script>
+    <script src="scripts/midi-ui.js" defer></script>
     <script src="app.js" defer></script>
   </head>
   <body>
@@ -327,6 +338,13 @@
               <span class="mini-game-description">Name notes as they scroll to the beat line.</span>
               <span class="mini-game-best" id="typed-note-best">Personal best: —/20</span>
             </button>
+            <button class="mini-game-tile" id="open-hand-trainer" type="button">
+              <span class="mini-game-icon typing-icon" aria-hidden="true">◉</span>
+              <span class="mini-game-tag">MIDI PIANO</span>
+              <strong>Hands in Time</strong>
+              <span class="mini-game-description">See each hand's rhythm circle and play along.</span>
+              <span class="mini-game-best">Listen or practice</span>
+            </button>
           </div>
         </section>
         <button class="path-widget world-widget" id="open-world-button" type="button" aria-label="Enter the Melody Realm">
@@ -499,6 +517,63 @@
           </div>
           <p class="skill-selection-status" id="skill-selection-status"></p>
         </section>
+      </section>
+
+      <section class="hand-trainer-screen" id="hand-trainer-screen" aria-labelledby="hand-trainer-title" hidden>
+        <div class="game-header">
+          <button class="back-button" id="hand-trainer-back" type="button"><span aria-hidden="true">←</span> Dashboard</button>
+          <div class="game-title-wrap">
+            <p class="eyebrow">PIANO PRACTICE</p>
+            <h1 id="hand-trainer-title">Hands in Time</h1>
+          </div>
+        </div>
+        <div class="hand-trainer-card">
+          <p>Each circle is one repeating bar. Play the labeled pitches as the hands reach them; hold each key for the shown duration.</p>
+          <div class="hand-trainer-controls">
+            <label>Exercise
+              <select id="hand-trainer-preset"></select>
+            </label>
+            <label>Practice
+              <select id="hand-trainer-hands">
+                <option value="both">Both hands</option>
+                <option value="left">Left hand</option>
+                <option value="right">Right hand</option>
+              </select>
+            </label>
+            <label>Tempo <span>(quarter notes/min)</span>
+              <input id="hand-trainer-tempo" type="number" min="40" max="180" step="1" value="80">
+            </label>
+          </div>
+          <div class="hand-trainer-midi">
+            <button class="text-button" id="hand-trainer-connect" type="button">Connect MIDI keyboard</button>
+            <label for="hand-trainer-device">MIDI input</label>
+            <select id="hand-trainer-device" disabled><option value="">No device selected</option></select>
+            <p id="hand-trainer-midi-status" role="status">Connect a MIDI keyboard for scored practice. You can listen without one.</p>
+          </div>
+          <p class="hand-trainer-note">Hand assignments follow the preset pitches; MIDI cannot tell which physical hand you used. Sustain pedal is not scored.</p>
+          <div class="hand-trainer-circles">
+            <section aria-labelledby="hand-trainer-left-title">
+              <h2 id="hand-trainer-left-title">Left hand</h2>
+              <div id="hand-trainer-left-circle" aria-hidden="true"></div>
+              <p id="hand-trainer-left-description"></p>
+              <p id="hand-trainer-left-score"></p>
+            </section>
+            <section aria-labelledby="hand-trainer-right-title">
+              <h2 id="hand-trainer-right-title">Right hand</h2>
+              <div id="hand-trainer-right-circle" aria-hidden="true"></div>
+              <p id="hand-trainer-right-description"></p>
+              <p id="hand-trainer-right-score"></p>
+            </section>
+          </div>
+          <div class="hand-trainer-actions">
+            <label class="hand-trainer-check"><input id="hand-trainer-click" type="checkbox"> Metronome</label>
+            <button class="text-button" id="hand-trainer-demo" type="button">Listen to demo</button>
+            <button class="primary-button" id="hand-trainer-start" type="button">Start practice</button>
+            <button class="text-button" id="hand-trainer-stop" type="button" disabled>Stop</button>
+          </div>
+          <p id="hand-trainer-feedback" class="hand-trainer-feedback" role="status">Choose an exercise, then listen or connect a MIDI keyboard to practice.</p>
+          <p id="hand-trainer-extra"></p>
+        </div>
       </section>
 
       <section class="mini-game-screen" id="mini-game-screen" aria-labelledby="mini-game-title" hidden>
