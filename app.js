@@ -31,7 +31,8 @@ const landingCreateFinalButton = document.querySelector("#landing-create-final-b
 const practiceMenuScreen = document.querySelector("#practice-menu-screen");
 const practiceMenuBackButton = document.querySelector("#practice-menu-back-button");
 const practicePathGrid = document.querySelector("#practice-path-grid");
-const miniGameTiles = document.querySelectorAll(".mini-game-tile");
+const miniGameTiles = document.querySelectorAll(".mini-game-tile[data-mini-game]");
+const handTrainerScreen = document.querySelector("#hand-trainer-screen");
 const miniBackButton = document.querySelector("#mini-back-button");
 const miniGameTitle = document.querySelector("#mini-game-title");
 const miniGameEyebrow = document.querySelector("#mini-game-eyebrow");
@@ -712,6 +713,7 @@ function initializeProfile() {
 }
 
 function showScreen(screen) {
+  if (screen !== "hand-trainer" && window.stopHandTrainer) window.stopHandTrainer();
   landingScreen.hidden = screen !== "landing";
   dashboard.hidden = screen !== "dashboard";
   accountScreen.hidden = screen !== "account";
@@ -720,6 +722,7 @@ function showScreen(screen) {
   developerScreen.hidden = screen !== "developer";
   gameScreen.hidden = screen !== "game";
   miniGameScreen.hidden = screen !== "mini";
+  handTrainerScreen.hidden = screen !== "hand-trainer";
   tutorialScreen.hidden = screen !== "tutorial";
   resultsScreen.hidden = screen !== "results";
   signupScreen.hidden = screen !== "signup";
