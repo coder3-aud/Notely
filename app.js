@@ -1501,6 +1501,7 @@ function createStageQuestion(stage, clef, round) {
       answerLabel: answer,
       choices: chooseAnswerOptions(answer, possibleAnswers),
       clef,
+      midiAccidental: accidental,
       note: { ...note, accidental: accidentalGlyph },
       notation: { ariaLabel: `${answer} note` },
       prompt: "Name the note, including its accidental",
@@ -2036,10 +2037,14 @@ function nextDashNote() {
 
 function handleDashAnswer(event) {
   const button = event.target.closest("button[data-answer]");
-  if (!button || miniGameMode !== "note-dash" || miniGameAnswered || miniGameTimeLeft <= 0) return;
+  if (button) submitDashAnswer(button.dataset.answer, button);
+}
+
+function submitDashAnswer(answer, button = null, playedNote = "") {
+  if (miniGameMode !== "note-dash" || miniGameAnswered || miniGameTimeLeft <= 0) return;
 
   miniGameAnswered = true;
-  const correct = button.dataset.answer === miniGameNote.name;
+  const correct = answer === miniGameNote.name;
   miniGameNoteAnswers.querySelectorAll("button").forEach((answerButton) => {
     answerButton.disabled = true;
     if (answerButton.dataset.answer === miniGameNote.name) answerButton.classList.add("correct");
@@ -2053,9 +2058,9 @@ function handleDashAnswer(event) {
       : "Yes! That's the note.";
   } else {
     miniGameStreak = 0;
-    button.classList.add("incorrect");
+    button?.classList.add("incorrect");
     miniGameFeedback.className = "feedback is-incorrect";
-    miniGameFeedbackText.textContent = `Not quite — it's ${miniGameNote.name}${miniGameNote.octave}.`;
+    miniGameFeedbackText.textContent = `${playedNote ? `You played ${playedNote}. ` : ""}Not quite — it's ${miniGameNote.name}${miniGameNote.octave}.`;
   }
   miniGameScoreLabel.textContent = String(miniGameScore);
   miniGameAdvanceTimeoutId = window.setTimeout(() => {
@@ -2241,7 +2246,10 @@ function handleTypedNoteAnswer(event) {
   event.preventDefault();
   if (miniGameMode !== "typed-notes" || !miniGameTypeInput.reportValidity()) return;
 
-  const typedName = miniGameTypeInput.value.trim().toUpperCase();
+  submitRhythmNote(miniGameTypeInput.value.trim().toUpperCase(), true);
+}
+
+function submitRhythmNote(noteName, focusInput = false) {
   const elapsed = performance.now() - rhythmStartTime;
   const target = rhythmNotes
     .filter((rhythmNote) => rhythmNote.status === "pending")
@@ -2253,12 +2261,12 @@ function handleTypedNoteAnswer(event) {
     miniGameFeedback.className = "feedback";
     miniGameFeedbackText.textContent = "Wait for a note to reach the beat line.";
     miniGameTypeInput.value = "";
-    miniGameTypeInput.focus({ preventScroll: true });
+    if (focusInput) miniGameTypeInput.focus({ preventScroll: true });
     return;
   }
 
   const { rhythmNote, offset } = target;
-  const correct = typedName === rhythmNote.note.name;
+  const correct = noteName === rhythmNote.note.name;
   rhythmNote.status = correct ? "hit" : "missed";
   rhythmNote.element.classList.add(correct ? "is-hit" : "is-missed");
   if (correct) {
@@ -2275,7 +2283,7 @@ function handleTypedNoteAnswer(event) {
   miniGameTypeInput.value = "";
   miniGameScoreLabel.textContent = String(miniGameScore);
   updateRhythmProgress();
-  miniGameTypeInput.focus({ preventScroll: true });
+  if (focusInput) miniGameTypeInput.focus({ preventScroll: true });
 }
 
 function nextMiniGameQuestion() {
@@ -2346,10 +2354,14 @@ function nextPlacementQuestion() {
 
 function handlePlacementAnswer(event) {
   const button = event.target.closest("button[data-answer]");
-  if (!button || placementAnswered) return;
+  if (button) submitPlacementAnswer(button.dataset.answer, button);
+}
+
+function submitPlacementAnswer(answer, button = null, playedNote = "") {
+  if (placementAnswered) return;
 
   placementAnswered = true;
-  const isCorrect = button.dataset.answer === placementNote.name;
+  const isCorrect = answer === placementNote.name;
   placementScore += Number(isCorrect);
   placementAnswerGrid.querySelectorAll("button").forEach((answerButton) => {
     answerButton.disabled = true;
@@ -2361,9 +2373,9 @@ function handlePlacementAnswer(event) {
     placementFeedback.classList.add("is-correct");
     placementFeedbackText.textContent = "That's right!";
   } else {
-    button.classList.add("incorrect");
+    button?.classList.add("incorrect");
     placementFeedback.classList.add("is-incorrect");
-    placementFeedbackText.textContent = `That's ${placementNote.name}${placementNote.octave}. Keep going!`;
+    placementFeedbackText.textContent = `${playedNote ? `You played ${playedNote}. ` : ""}That's ${placementNote.name}${placementNote.octave}. Keep going!`;
   }
   placementProgress.style.width = `${(placementRound / PLACEMENT_ROUNDS) * 100}%`;
   placementNextButton.textContent = placementRound === PLACEMENT_ROUNDS ? "See my starting point" : "Next question";
@@ -2430,10 +2442,14 @@ function nextRound() {
 
 function handleAnswer(event) {
   const button = event.target.closest("button[data-answer]");
-  if (!button || answered) return;
+  if (button) submitAnswer(button.dataset.answer, button);
+}
+
+function submitAnswer(answer, button = null, playedNote = "") {
+  if (answered) return;
 
   answered = true;
-  const isCorrect = button.dataset.answer === currentQuestion.answer;
+  const isCorrect = answer === currentQuestion.answer;
   answerGrid.querySelectorAll("button").forEach((answerButton) => {
     answerButton.disabled = true;
     if (answerButton.dataset.answer === currentQuestion.answer) {
@@ -2449,9 +2465,9 @@ function handleAnswer(event) {
     feedbackText.textContent = streak > 1 ? `That's it! ${streak} in a row!` : `That's right — ${currentQuestion.answerLabel}.`;
   } else {
     streak = 0;
-    button.classList.add("incorrect");
+    button?.classList.add("incorrect");
     feedback.classList.add("is-incorrect");
-    feedbackText.textContent = `Not quite — the answer is ${currentQuestion.answerLabel}. You'll get the next one!`;
+    feedbackText.textContent = `${playedNote ? `You played ${playedNote}. ` : ""}Not quite — the answer is ${currentQuestion.answerLabel}. You'll get the next one!`;
   }
   roundProgress.style.width = `${(currentRound / TOTAL_ROUNDS) * 100}%`;
   nextButton.textContent = currentRound === TOTAL_ROUNDS
@@ -2853,6 +2869,50 @@ document.addEventListener("keydown", (event) => {
   if (event.key === "ArrowRight") moveWorldPlayer(worldPosition + 1);
   else if (event.key === "ArrowLeft") moveWorldPlayer(worldPosition - 1);
   else if (event.key === "Enter" && event.target === document.body) startBossBattle(worldPosition);
+});
+
+const midiConnectButton = document.querySelector("#midi-connect");
+const midiStatus = document.querySelector("#midi-status");
+let midiInput;
+let midiModule;
+const midiOptions = {
+  onStatus: (message) => { midiStatus.textContent = message; },
+  onNote: ({ name, pitchClass }) => {
+    if (!placementScreen.hidden) {
+      const button = [...placementAnswerGrid.querySelectorAll("button[data-answer]")].find((item) => item.dataset.answer === name);
+      submitPlacementAnswer(name, button, name);
+    } else if (!gameScreen.hidden && (currentQuestion?.type === "note" || currentQuestion?.midiAccidental)) {
+      const answer = currentQuestion.midiAccidental &&
+        pitchClass === midiModule.pitchClassForNote(currentQuestion.note.name, currentQuestion.midiAccidental)
+        ? currentQuestion.answer : name;
+      const button = [...answerGrid.querySelectorAll("button[data-answer]")].find((item) => item.dataset.answer === answer);
+      submitAnswer(answer, button, name);
+    } else if (!miniGameScreen.hidden && !miniGameCard.hidden) {
+      if (miniGameMode === "typed-notes") {
+        submitRhythmNote(name);
+      } else if (miniGameMode === "note-dash") {
+        const button = [...miniGameNoteAnswers.querySelectorAll("button[data-answer]")].find((item) => item.dataset.answer === name);
+        submitDashAnswer(name, button, name);
+      }
+    }
+  },
+};
+midiConnectButton.addEventListener("click", async () => {
+  midiConnectButton.disabled = true;
+  try {
+    if (!midiInput) {
+      try {
+        midiModule = await import("./midi-input.mjs");
+      } catch (error) {
+        midiStatus.textContent = `Could not load MIDI support: ${error.message || error}. Open the app on HTTPS or localhost and try again.`;
+        return;
+      }
+      midiInput = midiModule.createMidiInput(midiOptions);
+    }
+    await midiInput.connect();
+  } finally {
+    midiConnectButton.disabled = false;
+  }
 });
 
 initializeProfile();

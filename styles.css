@@ -77,6 +77,29 @@ button { color: inherit; }
   cursor: pointer;
 }
 .public-profile-button:hover { border-color: #90b18e; background: #edf5ea; }
+.midi-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 9px 24px;
+  background: #edf5ea;
+  color: #4b7057;
+  font-size: 11px;
+}
+.midi-bar p { margin: 0; }
+.midi-help { margin-top: 2px !important; color: #738378; }
+.midi-connect-button {
+  flex: none;
+  padding: 7px 11px;
+  border: 1px solid #cbdac8;
+  border-radius: 999px;
+  background: #fffefa;
+  color: #4b7057;
+  font-weight: 700;
+  cursor: pointer;
+}
+.midi-connect-button:disabled { cursor: wait; opacity: .6; }
 .developer-mode-button {
   min-height: 30px;
   padding: 6px 10px;
