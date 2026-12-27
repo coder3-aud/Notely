@@ -1,0 +1,30 @@
+
+:root {
+  color-scheme: light;
+  --ink: #263b35;
+  --muted: #82908a;
+  --green: #2e7158;
+  --green-dark: #245c47;
+  --mint: #e8f1e8;
+  --cream: #f6f7f2;
+  --paper: #fffefa;
+  --line: #e9ece5;
+  --coral: #e89172;
+  font-family: "DM Sans", sans-serif;
+  background: var(--cream);
+  color: var(--ink);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background:
+    radial-gradient(ellipse at 50% 25%, rgba(255,255,255,.92), transparent 58%),
+    var(--cream);
+}
+
+button, a { font: inherit; }
+button { color: inherit; }

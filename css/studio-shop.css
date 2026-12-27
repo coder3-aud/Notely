@@ -1,0 +1,65 @@
+.studio-wallet { justify-self: end; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; padding: 8px 12px; border: 1px solid #e9eadf; border-radius: 12px; background: #fffdf7; }
+.studio-wallet small { color: #9aa49c; font-size: 7px; font-weight: 700; letter-spacing: .9px; }
+.studio-wallet strong { color: #597b5e; font: 700 12px "Manrope", sans-serif; white-space: nowrap; }
+.studio-intro, .shop-intro { max-width: 560px; margin: 0 auto 17px; color: #819087; font-size: 12px; line-height: 1.6; text-align: center; }
+.studio-room {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  border: 1px solid #e2e8de;
+  border-radius: 18px;
+  background: #edf4e9;
+  box-shadow: 0 12px 30px rgba(48,75,60,.07);
+}
+.studio-room-wall { position: absolute; inset: 0; overflow: hidden; background: url("../assets/studio/room.jpg") center / cover no-repeat; }
+.studio-room-wall img { display: block; max-width: none; user-select: none; filter: drop-shadow(0 6px 5px rgba(47,40,30,.22)); }
+.room-light { position: absolute; inset: 0; z-index: 5; pointer-events: none; transition: background .3s ease; }
+.studio-room.light-amber-glow .room-light { background: linear-gradient(145deg, rgba(255,176,60,.32), rgba(255,140,40,.2)); mix-blend-mode: multiply; }
+.studio-room.light-purple-stage .room-light { background: linear-gradient(145deg, rgba(120,90,230,.5), rgba(70,50,170,.4)); mix-blend-mode: multiply; }
+.studio-room.light-spotlight .room-light { background: radial-gradient(ellipse at 62% 12%, rgba(255,246,190,.55) 0, rgba(255,246,190,.12) 38%, rgba(30,25,60,.38) 85%); }
+.room-poster { position: absolute; top: 9%; left: 47%; z-index: 1; width: 14%; border: 5px solid #fffdf6; border-radius: 3px; background: #fffdf6; box-shadow: 0 5px 12px rgba(67,79,63,.25); transform: rotate(1.5deg); }
+.room-poster img { width: 100%; height: auto; filter: none !important; }
+.room-instrument, .room-pet, .room-decor { position: absolute; z-index: 2; }
+.room-instrument { left: 38%; bottom: 10%; height: 52%; transform: translateX(-50%); }
+.room-instrument img { height: 100%; width: auto; }
+.room-pet { left: 66%; bottom: 7%; height: 22%; transform: translateX(-50%); }
+.room-pet img { height: 100%; width: auto; }
+.room-decor img { height: 100%; width: auto; }
+.room-decor { right: 4%; bottom: 8%; height: 30%; }
+.decor-practice-rug { z-index: 1; right: auto; left: 40%; bottom: 1%; height: 25%; transform: translateX(-50%); }
+.decor-book-shelf { bottom: 8%; right: 4%; height: 62%; }
+.decor-wall-clock { z-index: 1; top: 8%; bottom: auto; right: 12%; height: 21%; }
+.decor-beanbag { height: 24%; }
+.decor-potted-plant { height: 34%; }
+.studio-equipment { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; margin: 14px 0; }
+.studio-equipment-slot { min-width: 0; display: flex; align-items: center; gap: 9px; padding: 10px; border: 1px solid #e7ebe3; border-radius: 11px; background: rgba(255,255,255,.78); }
+.studio-slot-icon { width: 34px; height: 34px; display: grid; place-items: center; flex: 0 0 auto; color: #67866b; font-size: 20px; text-align: center; }
+.studio-slot-copy { min-width: 0; display: flex; flex: 1; flex-direction: column; gap: 3px; }
+.studio-slot-copy small { color: #9aa49c; font-size: 7px; font-weight: 700; letter-spacing: .7px; text-transform: uppercase; }
+.studio-slot-copy strong { overflow: hidden; color: #526459; font: 700 10px "Manrope", sans-serif; text-overflow: ellipsis; white-space: nowrap; }
+.studio-change-button { padding: 6px 8px; border: 1px solid #e3e9df; border-radius: 8px; background: #f8faf5; color: #5b7c61; font-size: 9px; font-weight: 700; cursor: pointer; }
+.studio-change-button:hover { border-color: #b8cfb5; background: #eff6eb; }
+.studio-shop-button { display: flex; margin: 0 auto; }
+.shop-filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; margin: 0 auto 10px; }
+.shop-filter-button { padding: 8px 12px; border: 1px solid #e3e9df; border-radius: 999px; background: rgba(255,255,255,.8); color: #77877e; font-size: 10px; font-weight: 700; cursor: pointer; }
+.shop-filter-button:hover, .shop-filter-button.is-selected { border-color: #a9c5a5; background: #eaf3e6; color: #4f7758; }
+.shop-feedback { min-height: 18px; margin: 0 0 8px; color: #648268; font-size: 10px; text-align: center; }
+.shop-items { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 11px; }
+.shop-item-card { min-width: 0; display: flex; flex-direction: column; padding: 12px; border: 1px solid #e6ebe2; border-radius: 13px; background: rgba(255,255,255,.84); }
+.shop-item-card.is-owned { border-color: #d9e7d5; }
+.shop-item-visual { width: 56px; height: 56px; display: grid; place-items: center; margin-bottom: 8px; overflow: hidden; border-radius: 12px; background: #eff5eb; font-size: 25px; }
+.shop-item-visual img, .studio-slot-icon img { width: 100%; height: 100%; object-fit: contain; }
+.studio-slot-icon { overflow: hidden; }
+.shop-item-visual.category-instrument { background: #edf2ff; }
+.shop-item-visual.category-poster { background: #fff1df; }
+.shop-item-visual.category-lighting { background: #fff5d8; }
+.shop-item-visual.category-pet { background: #f8e9e5; }
+.shop-item-visual.category-decor { background: #eaf3e8; }
+.shop-item-category { color: #9aa49c; font-size: 7px; font-weight: 700; letter-spacing: .8px; text-transform: uppercase; }
+.shop-item-card h3 { margin: 3px 0 4px; color: #465e4d; font: 700 12px "Manrope", sans-serif; }
+.shop-item-card p { min-height: 34px; margin: 0 0 10px; color: #849188; font-size: 9px; line-height: 1.45; }
+.shop-item-footer { display: flex; flex-direction: column; align-items: flex-start; gap: 7px; margin-top: auto; }
+.shop-item-price { color: #718475; font-size: 8px; font-weight: 600; }
+.shop-item-action { width: 100%; min-height: 32px; padding: 6px; border: 0; border-radius: 8px; background: #eaf3e6; color: #4e7656; font-size: 9px; font-weight: 700; cursor: pointer; }
+.shop-item-action:hover:not(:disabled) { background: #dcebd7; }
+.shop-item-action:disabled { background: #f2f3ee; color: #a0aaa3; cursor: default; }

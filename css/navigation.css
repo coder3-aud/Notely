@@ -1,0 +1,79 @@
+.topbar {
+  height: 76px;
+  padding: 0 max(6.7vw, 24px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(38,59,53,.06);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--ink);
+  text-decoration: none;
+  font: 800 24px "Manrope", sans-serif;
+  letter-spacing: -1.5px;
+}
+
+.brand-mark {
+  width: 31px;
+  height: 31px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  color: #fff;
+  background: var(--green);
+  font: 700 22px Georgia, serif;
+  letter-spacing: 0;
+}
+
+.topbar-right { display: flex; align-items: center; gap: 14px; }
+.public-nav { display: flex; align-items: center; gap: 28px; }
+.public-nav a { color: #66736c; font-size: 12px; font-weight: 600; text-decoration: none; }
+.public-nav a:hover { color: var(--green); }
+.public-profile-button {
+  min-height: 36px;
+  padding: 8px 14px;
+  border: 1px solid #cbdac8;
+  border-radius: 999px;
+  background: #f7faf5;
+  color: #4b7057;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.public-profile-button:hover { border-color: #90b18e; background: #edf5ea; }
+.developer-mode-button {
+  min-height: 30px;
+  padding: 6px 10px;
+  border: 1px solid #dce5da;
+  border-radius: 999px;
+  background: #f8faf6;
+  color: #738378;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: .8px;
+  cursor: pointer;
+}
+.developer-mode-button:hover, .developer-mode-button.is-enabled {
+  border-color: #a6c8a4;
+  background: #eaf4e7;
+  color: #477350;
+}
+.avatar {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #f0c5ae;
+  color: #744f40;
+  font: 700 14px "Manrope", sans-serif;
+  line-height: 1;
+  cursor: pointer;
+}
+.avatar:hover { box-shadow: 0 0 0 4px rgba(240,197,174,.28); }
